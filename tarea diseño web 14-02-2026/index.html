@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador Web</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="contenedor">
+        <strong>Palabras Sugeridas:</strong> <br> SOAP - SOA -REST - XML - JSON - HTTP - WSDL - UDDI <br> son las unicas
+        palabras V:
+    </div>
+    <br>
+    <div class="contenedor">
+        <h1>Buscador de Conceptos</h1>
+
+        <form onsubmit="buscar(); return false;">
+            <input type="text" id="miInput" placeholder="Ej: soap, rest, xml...">
+            <button type="submit">Buscar</button>
+        </form>
+
+        <div id="resultado">
+            <h2 id="titulo" style="color: #0044cc;"></h2>
+            <p id="texto"></p>
+            <p style="background: #eee; padding: 10px; border-radius: 5px;">
+                <strong>Ejemplo:</strong> <br>
+                <span id="ejemplo" style="font-family: monospace;"></span>
+            </p>
+        </div>
+        <p id="mensaje" style="color:red;"></p>
+    </div>
+
+    <script>
+        function buscar() {
+            var palabra = document.getElementById("miInput").value.toLowerCase().trim();
+
+
+            var diccionario = {
+                "soa": {
+                    titulo: "SOA",
+                    desc: "Es una arquitectura de software donde un sistema se divide en servicios independientes, y cada servicio cumple una función específica. Estos servicios pueden ser usados por distintas aplicaciones sin importar el lenguaje o la plataforma en la que estén desarrolladas.\n\n" + 
+                    "La idea principal de SOA es reutilizar servicios, facilitar el mantenimiento y permitir que diferentes sistemas se comuniquen entre sí.",
+                    ej: "Un banco tiene un servicio para:\n\n" +
+                    "- Consultar saldo\n" +
+                    "- Realizar transferencias\n" +
+                    "- Validar usuarios\n\n"+
+                    "Tanto el cajero automático como la app móvil usan los mismos servicios, sin duplicar lógica."
+                },
+                "soap": {
+                    titulo: "SOAP",
+                    desc: "Es un protocolo de comunicación para servicios web que utiliza XML para enviar mensajes estructurados. Es muy estricto y define exactamente cómo debe enviarse la información, lo que lo hace muy seguro y confiable, pero también más pesado.\n\n" +
+                    "Se usa mucho en sistemas empresariales y financieros.",
+                    ej: "Un sistema bancario envía un mensaje SOAP con:\n\n" +
+                    "- Un Envelope (sobre)\n" +
+                    "- Un Header (información de seguridad)\n" +
+                    "- Un Body (datos de la operación)\n\n" +
+                    "Todo el mensaje viaja en formato XML bien definido."
+                },
+                "rest": {
+                    titulo: "REST",
+                    desc: "Es un estilo de arquitectura para crear servicios web más simples y ligeros. Usa URLs claras y los métodos HTTP (GET, POST, PUT, DELETE) para realizar operaciones.\n\n" +
+                    "REST es rápido, fácil de usar y el más común hoy en día en aplicaciones web y móviles.",
+                    ej: "Una aplicación hace una petición:\n\n" +
+                    "GET /api/usuarios/10\n\n" +
+                    "El servidor responde con un código HTTP 200 y el JSON:\n\n" +
+                    "{ \"nombre\": \"Juan\", \"edad\": 25 }"
+                },
+                "xml": {
+                    titulo: "XML",
+                    desc: "Es un lenguaje de marcado que se utiliza para almacenar y transportar datos. Usa etiquetas personalizadas y es muy estructurado, lo que lo hace fácil de validar y leer por máquinas.\n\n" +
+                    "Es muy usado en SOAP y en configuraciones de sistemas.",
+                    ej: "(usuario) Juan (/usuario)"
+                },
+                "json": {
+                    titulo: "JSON",
+                    desc: "Es un formato de intercambio de datos ligero, fácil de leer y escribir. Se basa en la estructura de objetos y es ampliamente usado en servicios REST.\n\n" +
+                    "Es más rápido y simple que XML, por eso es el formato más utilizado actualmente.",
+                    ej: "{ 'nombre': 'Juan', 'edad': 25 }"
+                },
+                "http": {
+                    titulo: "HTTP",
+                    desc: "Es el protocolo de comunicación que permite la transferencia de información en la web. Define cómo un cliente (navegador o app) envía solicitudes y cómo el servidor responde.\n\n" +
+                    "Es la base de los servicios web y de la navegación en internet.",
+                    ej: "Cuando entras a una página web, tu navegador hace una solicitud HTTP y el servidor responde con el contenido del sitio.\n\n" +
+                    "http://www.google.com"
+                },
+                "wsdl": {
+                    titulo: "WSDL",
+                    desc: "Es un documento en formato XML que describe cómo funciona un servicio web SOAP. Indica qué operaciones ofrece el servicio, qué datos recibe y qué datos devuelve.\n\n" +
+                    "Funciona como un manual técnico para que otros sistemas sepan cómo usar el servicio.",
+                    ej: "Un archivo WSDL describe:\n\n" +
+                    "- Operación: consultarSaldo\n" +
+                    "- Entrada: número de cuenta\n" +
+                    "- Salida: saldo disponible" 
+                },
+                "uddi": {
+                    titulo: "UDDI",
+                    desc: "Es un estándar basado en XML que funciona como un registro o directorio de servicios web. Permite publicar, buscar y encontrar servicios disponibles en una red o a nivel global.\n\n" +
+                    "Hoy en día se usa más como concepto que como implementación real.",
+                    ej: "Una empresa publica su servicio web de rastreo de envíos en un registro UDDI para que otras empresas puedan encontrarlo y usarlo."
+                }
+            };
+
+            var caja = document.getElementById("resultado");
+
+            if (diccionario[palabra]) {
+                document.getElementById("titulo").innerText = diccionario[palabra].titulo;
+                document.getElementById("texto").innerText = diccionario[palabra].desc;
+                document.getElementById("ejemplo").innerText = diccionario[palabra].ej;
+
+                mensaje.innerText = "";
+                caja.style.display = "block";
+            } else {
+                document.getElementById("mensaje").innerText = "Concepto no encontrado";
+                caja.style.display = "none";
+            }
+        }
+    </script>
+    <br>
+
+
+</body>
+
+</html>
